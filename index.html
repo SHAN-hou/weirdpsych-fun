@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>怪诞行为学 · 大脑过山车版 | Dan Ariely</title>
+<meta name="description" content="把 Dan Ariely《怪诞行为学》（全5册）变成可玩可笑的互动学习页：锚定陷阱、零成本魔咒、宜家效应、社会规范 vs 市场规范，玩一玩就懂。" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          fun: ['"ZCOOL KuaiLe"','"Fredoka"','sans-serif'],
+          en:  ['"Fredoka"','sans-serif'],
+          serif: ['"Noto Serif SC"','serif'],
+        },
+        colors: {
+          night:'#161830', cream:'#fff7ec',
+          grape:'#7b5cff', teal:'#2ec5b6', mango:'#ff9f43', cherry:'#ff5d8f', lemon:'#ffd56b', sky:'#5cc8ff',
+        },
+        boxShadow:{ pop:'0 10px 0 -2px rgba(0,0,0,.15), 0 18px 40px -12px rgba(0,0,0,.25)' },
+        animation:{
+          floaty:'floaty 6s ease-in-out infinite',
+          wiggle:'wiggle 0.5s ease-in-out infinite',
+          popin:'popin .45s cubic-bezier(.2,.9,.3,1.4) both',
+          shine:'shine 6s linear infinite',
+        },
+        keyframes:{
+          floaty:{'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-10px)'}},
+          wiggle:{'0%,100%':{transform:'rotate(-3deg)'},'50%':{transform:'rotate(3deg)'}},
+          popin:{'0%':{transform:'scale(.6)',opacity:0},'100%':{transform:'scale(1)',opacity:1}},
+          shine:{'0%':{backgroundPosition:'0% 50%'},'100%':{backgroundPosition:'200% 50%'}},
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body{
+    font-family:"ZCOOL KuaiLe","Fredoka","Noto Serif SC",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%,#d8d4ff 0,transparent 60%),
+      radial-gradient(900px 500px at 110% 10%,#ffe1c7 0,transparent 60%),
+      radial-gradient(700px 400px at 50% 110%,#c8f7ef 0,transparent 60%),
+      #fff7ec;
+    color:#161830;
+  }
+  html.dark body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%,#3a2c70 0,transparent 60%),
+      radial-gradient(900px 500px at 110% 10%,#5a2f55 0,transparent 60%),
+      radial-gradient(700px 400px at 50% 110%,#1f4f56 0,transparent 60%),
+      #11132a;
+    color:#f5e9d6;
+  }
+  .grain::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;
+    background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px),radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);
+    background-size:24px 24px,17px 17px;background-position:0 0,8px 8px;}
+  html.dark .grain::before{background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);}
+
+  .flip{perspective:1200px}
+  .flip-inner{transition:transform .8s;transform-style:preserve-3d;position:relative}
+  .flip:hover .flip-inner,.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .flip-back{transform:rotateY(180deg);position:absolute;inset:0}
+
+  .btn-pop{transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+  .btn-pop:hover{transform:translateY(-2px) rotate(-1deg)}
+  .btn-pop:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+
+  .term{position:relative;cursor:help;border-bottom:2px dotted currentColor}
+  .term .tip{position:absolute;left:50%;bottom:130%;transform:translateX(-50%) scale(.9);transform-origin:bottom center;
+    background:#161830;color:#fff7ec;padding:.55rem .8rem;border-radius:.75rem;width:max-content;max-width:280px;
+    font-size:.8rem;line-height:1.4;opacity:0;pointer-events:none;transition:all .2s;z-index:50;
+    box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .term .tip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#161830}
+  .term:hover .tip{opacity:1;transform:translateX(-50%) scale(1)}
+  html.dark .term .tip{background:#fff7ec;color:#161830}
+  html.dark .term .tip::after{border-top-color:#fff7ec}
+
+  .nav-link.active{background:linear-gradient(135deg,#7b5cff,#ff9f43);color:#fff !important;box-shadow:0 6px 18px rgba(123,92,255,.35)}
+
+  .shimmer{background:linear-gradient(90deg,#7b5cff,#2ec5b6,#ff9f43,#ff5d8f,#7b5cff);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+
+  .glass{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6)}
+  html.dark .glass{background:rgba(22,24,48,.7);border-color:rgba(255,255,255,.08);color:#f5e9d6}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .shake{animation:shake .35s}
+  aside::-webkit-scrollbar{width:6px}aside::-webkit-scrollbar-thumb{background:#7b5cff;border-radius:6px}
+  .choice{transition:all .2s}
+  .choice:hover{transform:translateY(-3px) scale(1.02)}
+
+  .egg{position:fixed;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,#7b5cff,#ff9f43);color:#fff;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.2);z-index:60}
+  .egg:hover{animation:wiggle .6s ease-in-out infinite}
+
+  /* anchoring slider */
+  .slider-track{height:8px;background:linear-gradient(90deg,#2ec5b6,#ffd56b,#ff5d8f);border-radius:999px;position:relative}
+  .slider-track input{position:absolute;inset:0;width:100%;-webkit-appearance:none;appearance:none;background:transparent}
+  .slider-track input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#161830;border:3px solid #fff;cursor:pointer}
+  .slider-track input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#161830;border:3px solid #fff;cursor:pointer}
+
+  /* coaster */
+  .coaster{stroke:#7b5cff;stroke-width:4;fill:none}
+  .car{transition:transform 1.2s cubic-bezier(.5,.1,.5,1.6)}
+</style>
+</head>
+<body class="grain relative">
+
+<header class="sticky top-0 z-40 backdrop-blur bg-white/70 dark:bg-night/70 border-b border-black/5 dark:border-white/10">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+    <button id="menuBtn" class="md:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+    <a href="#top" class="flex items-center gap-2">
+      <span class="text-3xl animate-floaty inline-block">🧠</span>
+      <span class="font-fun text-xl md:text-2xl shimmer font-bold">怪诞行为学 · 过山车版</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1 ml-4 text-sm">
+      <a href="#overview"  class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">速览</a>
+      <a href="#anchor"    class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">锚定</a>
+      <a href="#free"      class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">零成本</a>
+      <a href="#norms"     class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">两个世界</a>
+      <a href="#own"       class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">所有权</a>
+      <a href="#expect"    class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">预期</a>
+      <a href="#test"      class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">测试</a>
+      <a href="#sim"       class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10">实验台</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <button id="darkBtn" class="btn-pop bg-grape text-white font-bold px-3 py-1.5 rounded-full text-sm">
+        <i class="fa-solid fa-moon"></i><span class="ml-1 hidden sm:inline">夜读</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside class="hidden lg:flex flex-col gap-2 fixed top-28 left-4 z-30 max-h-[70vh] overflow-auto pr-2">
+  <a href="#overview" class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">① 速览</a>
+  <a href="#anchor"   class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">② 锚定</a>
+  <a href="#free"     class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">③ 零成本</a>
+  <a href="#norms"    class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">④ 两个世界</a>
+  <a href="#own"      class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">⑤ 所有权</a>
+  <a href="#expect"   class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">⑥ 预期</a>
+  <a href="#ikea"     class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">⑦ 宜家效应</a>
+  <a href="#test"     class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">⑧ 测试</a>
+  <a href="#sim"      class="nav-link text-xs px-3 py-2 rounded-full bg-white/70 dark:bg-white/10 shadow">⑨ 实验台</a>
+</aside>
+
+<div id="mobileMenu" class="md:hidden fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/40" onclick="toggleMenu(false)"></div>
+  <div class="absolute top-0 left-0 bottom-0 w-64 bg-cream dark:bg-night p-5 shadow-2xl">
+    <div class="font-fun text-xl mb-4">🎢 章节传送门</div>
+    <div class="flex flex-col gap-2 text-sm" id="mNav"></div>
+  </div>
+</div>
+
+<main id="top" class="relative z-10 max-w-6xl mx-auto px-4 lg:pl-24 py-10">
+
+  <!-- HERO -->
+  <section class="reveal text-center pt-6 pb-12">
+    <div class="text-7xl md:text-8xl animate-floaty">🧠<span class="inline-block">🎢</span></div>
+    <h1 class="font-fun text-5xl md:text-7xl mt-2"><span class="shimmer">怪 · 诞 · 行 · 为 · 学</span></h1>
+    <p class="mt-3 text-lg md:text-xl">行为经济学顽童 <b>Dan Ariely</b> 告诉你：<br/>
+      <span class="term">人类不是理性的<span class="tip">英文原书名 Predictably Irrational ＝ "可被预测的不理性"。坏消息是我们都犯傻；好消息是犯得很有规律。</span></span>，
+      但傻得 <b class="text-grape">极其有规律</b> 🧩
+    </p>
+    <p class="mt-1 text-sm opacity-70">套装共 5 册，浓缩成你能玩 10 分钟的网页版</p>
+    <div class="mt-6 flex items-center justify-center gap-3 flex-wrap">
+      <a href="#overview" class="btn-pop bg-grape text-white font-bold px-5 py-3 rounded-2xl">🚀 开始坐车</a>
+      <a href="#test" class="btn-pop bg-mango text-night font-bold px-5 py-3 rounded-2xl">🧪 直接测脑子</a>
+      <button onclick="confettiBurst()" class="btn-pop bg-teal text-white font-bold px-5 py-3 rounded-2xl">🎉 撒花预热</button>
+    </div>
+  </section>
+
+  <!-- 一、速览 -->
+  <section id="overview" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-3xl">🧭</span>
+      <h2 class="font-fun text-3xl md:text-4xl">一、30 秒看懂《怪诞行为学》</h2>
+    </div>
+    <div class="glass rounded-3xl p-6 md:p-8 shadow-pop">
+      <div class="font-fun text-2xl md:text-3xl text-center leading-tight">
+        我们的大脑 ＝ <span class="text-grape">情境 + 默认值 + 故事</span> 三件套<br/>
+        <span class="opacity-70 text-base md:text-lg">而不是冷静计算的 Excel</span>
+      </div>
+      <p class="text-center mt-3 opacity-80">
+        Ariely 用一堆"奇葩实验"反复证明：你以为的"自由选择"，其实是被 <b>菜单设计、价格锚、免费、对比项</b> 偷偷牵着走。
+      </p>
+
+      <h3 class="font-fun text-2xl mt-8 mb-4">📚 全 5 册一览（点卡片翻面）</h3>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="flip h-60 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-face h-full rounded-2xl shadow-pop p-5 bg-gradient-to-br from-grape to-cherry text-white flex flex-col justify-between">
+              <div class="text-4xl">🐒</div>
+              <div><div class="font-fun text-2xl">第 1 册</div><div class="text-sm opacity-90">Predictably Irrational</div></div>
+              <div class="text-xs opacity-80">▶ 看核心</div>
+            </div>
+            <div class="flip-back rounded-2xl shadow-pop p-5 bg-white text-night flex flex-col justify-between">
+              <p class="text-sm leading-relaxed"><b>非理性的本能。</b> 锚定、相对论、零成本、社会规范、所有权、预期 — 这一册讲的是你"无意识"中犯的错。</p>
+              <div class="text-xs opacity-60">关键词：默认值的暴政</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip h-60 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-face h-full rounded-2xl shadow-pop p-5 bg-gradient-to-br from-teal to-sky text-white flex flex-col justify-between">
+              <div class="text-4xl">🛠️</div>
+              <div><div class="font-fun text-2xl">第 2 册</div><div class="text-sm opacity-90">非理性的积极力量</div></div>
+              <div class="text-xs opacity-80">▶ 看核心</div>
+            </div>
+            <div class="flip-back rounded-2xl shadow-pop p-5 bg-white text-night flex flex-col justify-between">
+              <p class="text-sm leading-relaxed"><b>非理性也有好的一面。</b> 高额奖金会反作用、宜家效应让你爱上自己拼的破柜子、报复其实让人快乐。</p>
+              <div class="text-xs opacity-60">关键词：付出 = 偏爱</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip h-60 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-face h-full rounded-2xl shadow-pop p-5 bg-gradient-to-br from-mango to-lemon text-night flex flex-col justify-between">
+              <div class="text-4xl">🤥</div>
+              <div><div class="font-fun text-2xl">第 3 册</div><div class="text-sm opacity-80">不诚实的真相</div></div>
+              <div class="text-xs opacity-70">▶ 看核心</div>
+            </div>
+            <div class="flip-back rounded-2xl shadow-pop p-5 bg-white text-night flex flex-col justify-between">
+              <p class="text-sm leading-relaxed"><b>每个人都"微作弊"。</b> 不是大恶人偷走了世界，是无数好人一人偷一点。利益冲突、疲劳、模糊性都让你更"灵活"。</p>
+              <div class="text-xs opacity-60">关键词：把关人不睁眼</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip h-60 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-face h-full rounded-2xl shadow-pop p-5 bg-gradient-to-br from-cherry to-mango text-white flex flex-col justify-between">
+              <div class="text-4xl">💼</div>
+              <div><div class="font-fun text-2xl">第 4 册</div><div class="text-sm opacity-90">Payoff · 工作的意义</div></div>
+              <div class="text-xs opacity-80">▶ 看核心</div>
+            </div>
+            <div class="flip-back rounded-2xl shadow-pop p-5 bg-white text-night flex flex-col justify-between">
+              <p class="text-sm leading-relaxed"><b>钱不是唯一动力。</b> 被认可、被看见、被信任，才让人卖命。一句"做得真好"经常比一份奖金还管用。</p>
+              <div class="text-xs opacity-60">关键词：意义 &gt; 工资</div>
+            </div>
+          </div>
+        </div>
+        <div class="flip h-60 cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-inner h-full">
+            <div class="flip-face h-full rounded-2xl shadow-pop p-5 bg-gradient-to-br from-sky to-grape text-white flex flex-col justify-between">
+              <div class="text-4xl">💸</div>
+              <div><div class="font-fun text-2xl">第 5 册</div><div class="text-sm opacity-90">Dollars and Sense · 钱的怪相</div></div>
+              <div class="text-xs opacity-80">▶ 看核心</div>
+            </div>
+            <div class="flip-back rounded-2xl shadow-pop p-5 bg-white text-night flex flex-col justify-between">
+              <p class="text-sm leading-relaxed"><b>你不是在花钱，是在"演故事"。</b> 心理账户、机会成本盲、信用卡幻觉，让你把钱花在最不重要的事上。</p>
+              <div class="text-xs opacity-60">关键词：每一块钱都一样，但你不这么觉得</div>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-grape/10 dark:bg-white/5 border border-grape/30 p-5 flex flex-col justify-center">
+          <div class="font-fun text-xl mb-2">🎯 一句话精髓</div>
+          <p class="text-sm leading-relaxed">
+            "我们都以为自己在<b>掌舵</b>，<br/>其实手里只是个被<b>菜单设计师</b>钉死的<b>玩具方向盘</b>。"
+          </p>
+          <p class="text-xs opacity-60 mt-2">— 编者改写自 Ariely</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、锚定 -->
+  <section id="anchor" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">⚓</span>
+      <h2 class="font-fun text-3xl md:text-4xl">二、锚定效应：第一个数字最毒</h2></div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl p-6 shadow-pop">
+        <p class="leading-relaxed">
+          Ariely 让 MIT 学生先写下自己<b>身份证后两位</b>，再竞拍葡萄酒。结果：
+          <span class="term">后两位大的人出价高了 <b>3 倍</b><span class="tip">真实数据，发表在 QJE。明明这两个数字毫无关系。</span></span>。
+        </p>
+        <p class="mt-3 text-sm opacity-80">
+          🗣️ <b>大白话：</b> 你大脑拿到的<b>第一个数字</b>会偷偷成为参照物，哪怕这数字毫无道理。<br/>
+          <i>例子：商品页"原价 ¥1999"，旁边"限时 ¥299"——¥1999 就是那个锚。</i>
+        </p>
+        <button class="mt-4 btn-pop bg-grape text-white px-4 py-2 rounded-xl text-sm" onclick="randomJoke('anchorJoke')">✨ 给我讲个段子版</button>
+        <div id="anchorJoke" class="mt-3 text-sm bg-lemon/40 rounded-xl p-3 hidden"></div>
+      </div>
+
+      <!-- 互动 -->
+      <div class="glass rounded-3xl p-6 shadow-pop">
+        <div class="font-fun text-xl mb-2">🧪 你被锚住了吗？</div>
+        <p class="text-sm opacity-80">先看一眼下面的"幸运数字"，再回答问题。</p>
+        <div class="mt-3">
+          <div class="text-sm">🎲 你今天的幸运数字：</div>
+          <div id="anchorNum" class="font-fun text-5xl text-cherry">…</div>
+          <button class="btn-pop bg-mango text-night text-sm font-bold px-3 py-1.5 rounded-full mt-1" onclick="rollAnchor()">🎰 摇一个</button>
+        </div>
+        <div class="mt-4">
+          <p class="text-sm">🧠 你猜：北京到上海铁路总长是多少公里？拖一下：</p>
+          <div class="slider-track mt-3"><input id="anchorSlider" type="range" min="200" max="2500" value="1000"/></div>
+          <div class="flex justify-between text-xs mt-1 opacity-70"><span>200</span><span id="anchorVal">1000</span> km<span>2500</span></div>
+          <button class="btn-pop bg-grape text-white text-sm px-4 py-2 rounded-xl mt-3" onclick="checkAnchor()">提交答案</button>
+          <div id="anchorFb" class="hidden mt-3 text-sm rounded-xl p-3 bg-teal/20"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、零成本 -->
+  <section id="free" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🆓</span>
+      <h2 class="font-fun text-3xl md:text-4xl">三、零成本的可怕：FREE！</h2></div>
+    <div class="glass rounded-3xl p-6 shadow-pop">
+      <p class="leading-relaxed mb-4">
+        Ariely 经典实验：14 美分的<b>瑞士莲松露</b> vs 1 美分的<b>好时巧克力</b>，多数人选瑞士莲。
+        但只要把价格各降 1 美分（13 美分 vs <b>免费</b>），<b>69% 的人</b>立刻倒戈选好时。
+        <span class="opacity-80 block mt-1">— 多省的钱完全相同（1 美分），但"免费"按了大脑某个魔法按钮。</span>
+      </p>
+
+      <!-- 模拟选择 -->
+      <div id="freeGame" class="grid md:grid-cols-2 gap-4"></div>
+      <div id="freeFb" class="hidden mt-4 text-sm rounded-xl p-4"></div>
+    </div>
+  </section>
+
+  <!-- 四、社会规范 vs 市场规范 -->
+  <section id="norms" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🤝💸</span>
+      <h2 class="font-fun text-3xl md:text-4xl">四、两个世界：人情 vs 钱情</h2></div>
+    <div class="glass rounded-3xl p-6 shadow-pop">
+      <p class="leading-relaxed">
+        <b>社会规范：</b> 帮朋友搬家、给老人让座、岳母做饭——靠情感和回报感运转。<br/>
+        <b>市场规范：</b> 一切明码标价、按劳付酬、公事公办。<br/>
+        <span class="text-cherry font-bold">⚠️ 一旦把钱掏出来，社会规范立刻变成市场规范，回不去。</span>
+      </p>
+      <p class="mt-3 text-sm opacity-80">
+        🧨 <b>名场面：</b> 你在岳母家吃了一桌饭，临走时掏出 200 块"小意思"——保证你下次进不了门。
+      </p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="rounded-2xl p-4 bg-teal/15 border border-teal/40">
+          <div class="font-fun text-xl">🎁 社会规范</div>
+          <p class="text-sm opacity-80 mt-1">帮我看个孩子？→ "好啊"。</p>
+        </div>
+        <div class="rounded-2xl p-4 bg-mango/20 border border-mango/40">
+          <div class="font-fun text-xl">💵 市场规范</div>
+          <p class="text-sm opacity-80 mt-1">"看一小时给你 50。"→ 对方："…就这点？"</p>
+        </div>
+        <div class="rounded-2xl p-4 bg-cherry/15 border border-cherry/40">
+          <div class="font-fun text-xl">💥 翻车现场</div>
+          <p class="text-sm opacity-80 mt-1">钱一出现，"情谊"价值瞬间归零。</p>
+        </div>
+      </div>
+      <p class="mt-5 text-sm opacity-80">📌 <b>给老板的建议：</b> 喊员工加班别只发钱，请顿饭、写句"你做得真棒"，效果常常更猛（详见第 4 册 Payoff）。</p>
+    </div>
+  </section>
+
+  <!-- 五、所有权 -->
+  <section id="own" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🐲</span>
+      <h2 class="font-fun text-3xl md:text-4xl">五、所有权依恋：到手就贵 3 倍</h2></div>
+    <div class="glass rounded-3xl p-6 shadow-pop">
+      <p class="leading-relaxed">
+        Duke 大学篮球票实验：抽到票的同学开价平均 <b>$2400</b>，没抽到的人愿出 <b>$170</b>。
+        <span class="opacity-80">两边都是同一张票。</span>
+        这就是 <span class="term">禀赋效应<span class="tip">Endowment effect — 拥有 5 分钟，你就觉得它独一无二。</span></span>。
+      </p>
+      <p class="mt-3 text-sm opacity-80">🗣️ 大白话：东西一旦"是我的"，再让它走，等于在割我一块肉。</p>
+
+      <div class="mt-5 p-4 rounded-2xl bg-grape/10 border border-grape/30">
+        <div class="font-fun text-lg">🐶 测一下你的"占有指数"</div>
+        <p class="text-sm opacity-80">想象一下你 3 年前买的旧 Kindle。</p>
+        <div class="grid sm:grid-cols-3 gap-3 mt-3">
+          <button class="choice btn-pop bg-white dark:bg-white/10 px-3 py-3 rounded-xl text-sm" onclick="ownFb(0)">A. 二手 ¥80 卖掉</button>
+          <button class="choice btn-pop bg-white dark:bg-white/10 px-3 py-3 rounded-xl text-sm" onclick="ownFb(1)">B. ¥300，要价高一点</button>
+          <button class="choice btn-pop bg-white dark:bg-white/10 px-3 py-3 rounded-xl text-sm" onclick="ownFb(2)">C. 不卖，留着情怀</button>
+        </div>
+        <div id="ownFb" class="hidden mt-3 text-sm rounded-xl p-3 bg-lemon/30"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、预期 -->
+  <section id="expect" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🍷</span>
+      <h2 class="font-fun text-3xl md:text-4xl">六、预期效应：贵的真的更好喝</h2></div>
+    <div class="glass rounded-3xl p-6 shadow-pop">
+      <p class="leading-relaxed">
+        Ariely 给两组人喝同一种止痛药，告诉一组"<b>$2.50/片</b>"、另一组"<b>$0.10/片</b>"。
+        前者报告的<b>止痛效果显著更好</b>。<br/>
+        相同实验在啤酒、能量饮料、葡萄酒上反复成功。
+      </p>
+      <p class="mt-3 text-sm opacity-80">🗣️ <b>翻译：</b> 你买的不只是产品，是"我花了大价钱"这个故事。故事一旦被你相信，效果真的会变好。</p>
+
+      <!-- 大脑过山车小动画 -->
+      <div class="mt-5 rounded-2xl p-4 border border-black/5 dark:border-white/10 bg-gradient-to-br from-grape/10 to-mango/10">
+        <div class="font-fun text-lg mb-2">🎢 大脑过山车（点 GO 看预期如何加速）</div>
+        <svg viewBox="0 0 600 200" class="w-full h-44">
+          <path id="track" class="coaster" d="M20,160 C100,20 200,200 300,80 S500,160 580,30"/>
+          <g id="car" class="car">
+            <circle cx="0" cy="0" r="14" fill="#ff5d8f"/>
+            <text x="0" y="5" text-anchor="middle" font-size="14">🧠</text>
+          </g>
+        </svg>
+        <button class="btn-pop bg-grape text-white text-sm px-4 py-2 rounded-xl mt-2" onclick="rollerGo()">▶️ GO</button>
+        <span id="rollerLabel" class="ml-3 text-sm opacity-80"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 七、宜家效应 -->
+  <section id="ikea" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🪛</span>
+      <h2 class="font-fun text-3xl md:text-4xl">七、宜家效应：自己拼的就是好</h2></div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl p-6 shadow-pop">
+        <p class="leading-relaxed">
+          Ariely 让两组人评估折纸作品：
+          <b>自己折的人</b>给出的报价，是<b>旁观者</b>的 5 倍。
+          作品其实……一般丑。
+        </p>
+        <p class="mt-3 text-sm opacity-80">🗣️ <b>翻译：</b> 你倾注的<b>劳动 = 爱</b>。哪怕做出来歪七扭八，你也会真心觉得它独一无二。</p>
+        <p class="mt-3 text-xs opacity-70">📌 配套陷阱：DIY 蛋糕粉里故意保留"加一颗鸡蛋"的步骤，销量才好。</p>
+        <button class="mt-4 btn-pop bg-mango text-night px-4 py-2 rounded-xl text-sm" onclick="randomJoke('ikeaJoke')">✨ 段子版</button>
+        <div id="ikeaJoke" class="mt-3 text-sm bg-teal/20 rounded-xl p-3 hidden"></div>
+      </div>
+      <div class="glass rounded-3xl p-6 shadow-pop">
+        <div class="font-fun text-xl mb-2">🧰 自评：你"宜家"得有多深？</div>
+        <div class="space-y-2 text-sm" id="ikeaCheck">
+          <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"/> 我会因为是自己写的代码而抗拒 review 改动</label>
+          <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"/> 我做的 PPT 我觉得真心好看（哪怕同事委婉吐槽）</label>
+          <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"/> 自己腌的泡菜 / 烤的面包 = 米其林</label>
+          <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"/> 我前任不好，但是是我自己挑的，所以…</label>
+          <label class="flex gap-2 items-start"><input type="checkbox" class="mt-1"/> 我装的电脑就是比品牌机香</label>
+        </div>
+        <button class="btn-pop bg-grape text-white text-sm px-4 py-2 rounded-xl mt-3" onclick="ikeaScore()">📏 测我宜家度</button>
+        <div id="ikeaResult" class="mt-3 hidden text-sm rounded-xl p-3 bg-mango/20"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 八、测试 -->
+  <section id="test" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🧠</span>
+      <h2 class="font-fun text-3xl md:text-4xl">八、非理性段位测试（5 题）</h2></div>
+    <div class="glass rounded-3xl p-6 shadow-pop">
+      <div class="flex items-center gap-4 mb-4">
+        <svg style="transform:rotate(-90deg)" width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="28" stroke="#eee" stroke-width="6" fill="none"/>
+          <circle id="ringFg" cx="32" cy="32" r="28" stroke="#7b5cff" stroke-width="6" fill="none"
+                  stroke-dasharray="175.9" stroke-dashoffset="175.9" stroke-linecap="round"/>
+        </svg>
+        <div><div class="font-fun text-xl"><span id="qIdx">1</span> / 5</div>
+        <div class="text-sm opacity-70">看你被套路得多深</div></div>
+      </div>
+      <div id="quiz"></div>
+      <div id="quizResult" class="hidden mt-6 text-center">
+        <div class="text-6xl" id="rankEmoji">🐒</div>
+        <div class="font-fun text-3xl mt-2" id="rankTitle">非理性新手</div>
+        <p class="opacity-80 mt-1" id="rankDesc"></p>
+        <button class="btn-pop bg-grape text-white font-bold px-5 py-2 rounded-xl mt-4" onclick="restartQuiz()">🔁 再来一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 九、实验台 -->
+  <section id="sim" class="reveal mb-20">
+    <div class="flex items-center gap-3 mb-6"><span class="text-3xl">🧫</span>
+      <h2 class="font-fun text-3xl md:text-4xl">九、行为陷阱实验台</h2></div>
+    <div class="glass rounded-3xl p-6 shadow-pop">
+      <div class="flex gap-2 flex-wrap mb-4" id="simTabs"></div>
+      <div id="simBody"></div>
+    </div>
+  </section>
+
+  <footer class="reveal text-center text-xs opacity-60 py-10">
+    <p>本页趣味改编自 <b>Dan Ariely《怪诞行为学》全 5 册</b>。读完之后，请用于<b>识别套路</b>，而不是套路别人 🙏</p>
+    <p class="mt-1">© 大脑过山车版 · made with 🧠 + 🎢</p>
+  </footer>
+</main>
+
+<div class="egg" title="点我有惊喜" onclick="easterEgg()"><i class="fa-solid fa-flask"></i></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+
+/* ============== 数据 ============== */
+const FREE_OPTIONS = [
+  { a:{name:'瑞士莲松露 (高级)', price:14, emoji:'🍫'}, b:{name:'好时之吻 (普通)', price:1, emoji:'🍬'},
+    correct:'a', tip:'多数人理性地选了瑞士莲，因为差价 13¢ 物超所值。这一轮你没掉坑。'},
+  { a:{name:'瑞士莲松露', price:13, emoji:'🍫'}, b:{name:'好时之吻', price:0, emoji:'🍬'},
+    correct:'a', tip:'⚠️ 真实实验里 69% 的人选了 B（免费）。你刚才被"FREE!"按了魔法按钮。差价还是 13¢，但你的大脑突然失忆了。'},
+];
+
+const SIM = [
+  { tag:'菜单设计师', q:'你是杂志主编。订阅方案下面三种，怎么排可以让大家都买"印刷+电子"？',
+    options:[
+      {t:'电子 ¥59 / 印刷 ¥125 / 印刷+电子 ¥125', g:true,  fb:'🎯 大师：第二项是"诱饵选项"，让"印刷+电子"看起来明显划算。Ariely 在 Economist 案例上原版操作。'},
+      {t:'电子 ¥59 / 印刷+电子 ¥125', g:false, fb:'❌ 大部分人会选便宜的电子版。少了诱饵，第三项失去对比。'},
+      {t:'电子 ¥59 / 印刷 ¥99 / 印刷+电子 ¥125', g:false, fb:'❌ 印刷单买变划算了，会有人去选印刷，分散选择。'},
+    ]},
+  { tag:'让员工玩命', q:'你想激励团队加班赶项目。最有效的是？',
+    options:[
+      {t:'每人发 1000 元加班费', g:false, fb:'⚠️ 一旦"市场规范"启动，员工会盘算 1000÷小时是否划算。下次没钱就不来了。'},
+      {t:'订一桌好饭 + 老板亲口说"这次没你们我撑不过去"', g:true, fb:'🎯 社会规范 + 意义感（第 4 册 Payoff 主旨）。比同等价值现金更猛。'},
+      {t:'威胁不加班就扣绩效', g:false, fb:'💥 短期能逼出来，长期人才流失。'},
+    ]},
+  { tag:'戒拖延', q:'你总拖论文，最有效的方案是？',
+    options:[
+      {t:'告诉自己"这周一定写完"', g:false, fb:'📉 自由设定的 deadline 容易自欺。Ariely 自己学生组对比过：自定 ddl 那组拖得最惨。'},
+      {t:'公开承诺：交不出就给基金会捐 500 元', g:true, fb:'🎯 把"未来奖励"换成"现在就疼的损失"。损失厌恶 + 公开承诺 = 真香。'},
+      {t:'先去刷会儿手机放松一下再说', g:false, fb:'😅 你已经赢了不是非理性段位，是非理性王者。'},
+    ]}
+];
+
+const QUIZ = [
+  { q:'第 1 题：你打开购物 App，看到一双鞋"原价 ¥1599，限时 ¥299"。',
+    options:[
+      {t:'立刻下单：太划算了！', s:1, fb:'锚定上钩。¥1599 可能是品牌随手设的"参照值"，¥299 才是它的真实定价。'},
+      {t:'查另外两个平台同款的"裸价"再决定', s:3, fb:'王者：你主动搜寻第二个锚，把第一个锚冲掉。'},
+      {t:'啥都不查，但这个价我能接受', s:2, fb:'马马虎虎。锚还在你脑子里，只是你假装看不见。'},
+    ]},
+  { q:'第 2 题：超市买面包，"满 30 减 10" vs "买二送一"。',
+    options:[
+      {t:'选"买二送一"，赚一个面包', s:2, fb:'"免费"那个字让你心动了。其实折扣率两个差不多。'},
+      {t:'算一下单价再决定', s:3, fb:'你看穿了 FREE 的魔法。'},
+      {t:'两个都买，凑齐了', s:1, fb:'恭喜，你完美执行了营销 KPI。'},
+    ]},
+  { q:'第 3 题：朋友帮你搬家，你说：',
+    options:[
+      {t:'"给你 200 块辛苦费"', s:1, fb:'踩坑：社会规范瞬间被市场规范替换。下次他不来了。'},
+      {t:'订一桌好菜 + 真诚说谢谢', s:3, fb:'王者：完美维护社会规范。'},
+      {t:'"下次你搬家我也去"', s:2, fb:'还行：用未来回报维持关系。'},
+    ]},
+  { q:'第 4 题：你 5 年前买的旧手机，二手市场行情 ¥300。',
+    options:[
+      {t:'¥300 出，市场说了算', s:3, fb:'打败禀赋效应！'},
+      {t:'¥600，毕竟陪我这么久', s:1, fb:'禀赋效应满级附体。'},
+      {t:'不卖，留着备用机（其实从不开机）', s:1, fb:'你为"占有"付了仓储费。'},
+    ]},
+  { q:'第 5 题：自己拼的桌子歪了 3°。',
+    options:[
+      {t:'还是觉得很有设计感', s:1, fb:'宜家效应实锤。'},
+      {t:'拆了重装', s:3, fb:'你打败了自己的劳动溢价。'},
+      {t:'垫张纸盖住', s:2, fb:'实用主义，但偏爱还在。'},
+    ]}
+];
+
+const JOKES = {
+  anchorJoke:[
+    '所谓锚定，就是别人随口扔了个数字，你的脑子从此把它当圣经。',
+    '谈薪：HR 先报"我们一般给 8k"；你心里目标 25k，最后你"果断争取"到 12k，还以为自己赢了。',
+    '商家最爱：把"原价"标得离谱，再给"骨折价"——你看见的不是商品，是<b>对比的快感</b>。',
+  ],
+  ikeaJoke:[
+    '宜家效应 = 你拧了 30 颗螺丝之后，那个柜子就成了你的孩子。',
+    '"自己写的代码 6 个月后回来看："这是哪个傻瓜写的？"——但当时绝对觉得自己是天才。',
+    '前任的真理：分手后你气他 1 年，但回忆起初恋的细节比谁都清楚。',
+  ],
+};
+
+/* ============== 渲染 ============== */
+$('#mNav').innerHTML = ['overview/① 速览','anchor/② 锚定','free/③ 零成本','norms/④ 两个世界','own/⑤ 所有权','expect/⑥ 预期','ikea/⑦ 宜家效应','test/⑧ 测试','sim/⑨ 实验台']
+  .map(s=>{const[i,t]=s.split('/');return `<a class="nav-link px-3 py-2 rounded-lg bg-black/5 dark:bg-white/10" href="#${i}" onclick="toggleMenu(false)">${t}</a>`}).join('');
+
+/* anchor */
+function rollAnchor(){
+  const v = Math.floor(Math.random()*99)+1;
+  $('#anchorNum').textContent = v.toString().padStart(2,'0');
+  $('#anchorNum').classList.add('animate-popin'); setTimeout(()=>$('#anchorNum').classList.remove('animate-popin'),500);
+}
+$('#anchorSlider').addEventListener('input', e=>$('#anchorVal').textContent = e.target.value);
+function checkAnchor(){
+  const v = +$('#anchorSlider').value, real = 1318;
+  const num = $('#anchorNum').textContent;
+  let msg;
+  if(num==='…') msg = `📍 真实距离 ≈ <b>${real} km</b>。你的答案 ${v} km，差 ${Math.abs(v-real)} km。`;
+  else{
+    msg = `📍 真实距离 ≈ <b>${real} km</b>。<br/>你的答案 ${v} km。<br/>有趣的是，你刚才看的"幸运数字 <b>${num}</b>"很可能偷偷把你拉向 <b>${num<50?'低':'高'}</b>的方向。<br/>这就是锚定。`;
+  }
+  $('#anchorFb').classList.remove('hidden');
+  $('#anchorFb').innerHTML = msg;
+}
+
+/* free */
+let freeStep = 0;
+function renderFree(){
+  const opt = FREE_OPTIONS[freeStep];
+  $('#freeGame').innerHTML = `
+    <button onclick="freePick('a')" class="choice rounded-2xl border-2 border-grape/30 p-5 bg-white dark:bg-white/5 text-left">
+      <div class="text-5xl">${opt.a.emoji}</div>
+      <div class="font-fun text-xl mt-2">${opt.a.name}</div>
+      <div class="font-en text-cherry text-2xl mt-1">${opt.a.price===0?'FREE':'¢'+opt.a.price}</div>
+    </button>
+    <button onclick="freePick('b')" class="choice rounded-2xl border-2 ${opt.b.price===0?'border-mango border-4 animate-pulse':'border-grape/30'} p-5 bg-white dark:bg-white/5 text-left">
+      <div class="text-5xl">${opt.b.emoji}</div>
+      <div class="font-fun text-xl mt-2">${opt.b.name}</div>
+      <div class="font-en ${opt.b.price===0?'text-teal':'text-cherry'} text-2xl mt-1">${opt.b.price===0?'FREE!':'¢'+opt.b.price}</div>
+    </button>`;
+  $('#freeFb').classList.add('hidden');
+}
+function freePick(pick){
+  const opt = FREE_OPTIONS[freeStep];
+  const fb = $('#freeFb');
+  fb.classList.remove('hidden','bg-teal/20','bg-cherry/20');
+  if(freeStep===0){
+    fb.classList.add(pick==='a'?'bg-teal/20':'bg-mango/20');
+    fb.innerHTML = `<b>${pick==='a'?'🧠 你很理性':'🤔 选了便宜的？'}</b><br/>` + opt.tip + `<br/><button class="mt-2 btn-pop bg-grape text-white text-sm px-4 py-2 rounded-xl" onclick="freeStep=1;renderFree();">下一轮 ▶</button>`;
+  }else{
+    if(pick==='b'){
+      fb.classList.add('bg-cherry/20');
+      fb.innerHTML = `🎯 <b>命中！</b> 你选了"免费"。但理性看：从 14¢→13¢ 和 1¢→0¢，省的钱都是 1¢。"免费"两个字让你的大脑跳了一段桑巴。<br/><b>这就是 Ariely 的零成本陷阱。</b>`;
+    }else{
+      fb.classList.add('bg-teal/20');
+      fb.innerHTML = `👏 <b>你抗住了 FREE！</b> Ariely 的实验里只有 31% 的人能做到。`;
+    }
+    fb.innerHTML += `<br/><button class="mt-2 btn-pop bg-mango text-night text-sm px-4 py-2 rounded-xl" onclick="freeStep=0;renderFree();">🔁 再玩一轮</button>`;
+  }
+  confettiBurst(15);
+}
+renderFree();
+
+/* own */
+function ownFb(i){
+  const msgs = [
+    '🥉 占有指数：低。你能客观估值，禀赋效应在你身上几乎不灵。',
+    '🥈 占有指数：中等。你给"我的东西"+50%~200% 的情怀税，市场会"教你做事"。',
+    '🥇 占有指数：满级。但小心：你为"占有"付了大量隐性仓储/心理成本。'
+  ];
+  const box = $('#ownFb');
+  box.classList.remove('hidden'); box.innerHTML = msgs[i];
+  box.classList.add('animate-popin'); setTimeout(()=>box.classList.remove('animate-popin'),500);
+}
+
+/* roller */
+function rollerGo(){
+  const car = $('#car'); const path = $('#track');
+  const len = path.getTotalLength();
+  let t=0; const dur=2400, start=performance.now();
+  $('#rollerLabel').textContent = '🍷 同一杯酒，标价 $90 → 大脑预期: 哇好喝！';
+  function step(now){
+    t = Math.min((now-start)/dur,1);
+    const p = path.getPointAtLength(len*t);
+    car.setAttribute('transform', `translate(${p.x},${p.y})`);
+    if(t<1) requestAnimationFrame(step);
+    else $('#rollerLabel').textContent = '🎯 体验 = 现实 × 预期。预期被价格放大了。';
+  }
+  requestAnimationFrame(step);
+}
+
+/* ikea */
+function ikeaScore(){
+  const n = $$('#ikeaCheck input').filter(c=>c.checked).length;
+  const titles=['🧊 冷静派','🍳 微宜家','🛋️ 标准宜家','🏠 重度宜家','🏰 全屋宜家','👑 宜家教主'];
+  const box = $('#ikeaResult');
+  box.classList.remove('hidden');
+  box.innerHTML = `<b>${titles[n]}</b>（${n}/5）<br/>${n>=3?'你对自己的产出有强烈情感溢价 — 创造时是优势，决策时是雷。建议关键决定让"局外人"评一遍。':'你比较冷静。Ariely 估计想跟你做实验。'}`;
+}
+
+/* quiz */
+let qi=0,score=0;
+function renderQuiz(){
+  if(qi>=QUIZ.length) return finishQuiz();
+  $('#qIdx').textContent = qi+1;
+  $('#ringFg').setAttribute('stroke-dashoffset', 175.9*(1-qi/QUIZ.length));
+  const Q = QUIZ[qi];
+  $('#quiz').innerHTML = `
+    <div class="font-fun text-lg md:text-xl mb-3">${Q.q}</div>
+    <div class="grid gap-3">
+      ${Q.options.map((o,oi)=>`<button class="choice text-left p-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-lemon/30" onclick="qAns(${oi})">${String.fromCharCode(65+oi)}. ${o.t}</button>`).join('')}
+    </div>
+    <div id="qFb" class="hidden mt-4 rounded-xl p-3 bg-lemon/30 text-sm"></div>`;
+}
+function qAns(i){
+  const o = QUIZ[qi].options[i]; score+=o.s;
+  const fb = $('#qFb'); fb.classList.remove('hidden'); fb.innerHTML = `<b>${o.s===3?'🏆 王者':o.s===2?'🥈 进阶':'🪨 上钩'}：</b> ${o.fb}`;
+  fb.classList.add('animate-popin');
+  $$('#quiz button').forEach(b=>b.disabled=true);
+  setTimeout(()=>{ qi++; renderQuiz(); },1500);
+}
+function finishQuiz(){
+  $('#quiz').classList.add('hidden'); $('#quizResult').classList.remove('hidden');
+  let title='非理性新手',emoji='🐒',desc='大部分套路你都中招，从看穿广告开始练。';
+  if(score>=13){title='理性王者';emoji='👑';desc='你看穿了所有锚和 FREE。Ariely 想招你做研究助手。';}
+  else if(score>=10){title='清醒玩家';emoji='🧠';desc='偶尔上钩，但能复盘。';}
+  else if(score>=7){title='半清醒';emoji='🥈';desc='方向对了，差点修炼。';}
+  $('#rankEmoji').textContent=emoji; $('#rankTitle').textContent=title;
+  $('#rankDesc').textContent = `得分 ${score}/15 · ${desc}`;
+  $('#ringFg').setAttribute('stroke-dashoffset',0);
+  confettiBurst(40);
+}
+function restartQuiz(){qi=0;score=0;$('#quiz').classList.remove('hidden');$('#quizResult').classList.add('hidden');renderQuiz();}
+renderQuiz();
+
+/* sim */
+let simIdx=0;
+function renderSim(){
+  $('#simTabs').innerHTML = SIM.map((s,i)=>`<button class="btn-pop px-4 py-2 rounded-full text-sm font-bold ${i===simIdx?'bg-grape text-white':'bg-white/70 dark:bg-white/10'}" onclick="simIdx=${i};renderSim()">${s.tag}</button>`).join('');
+  const s = SIM[simIdx];
+  $('#simBody').innerHTML = `
+    <div class="font-fun text-lg mb-3">📍 场景：${s.q}</div>
+    <div class="grid gap-3">${s.options.map((o,i)=>`<button class="choice text-left p-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-lemon/30" onclick="simPick(${i})">${String.fromCharCode(65+i)}. ${o.t}</button>`).join('')}</div>
+    <div id="simFb" class="hidden mt-3 rounded-xl p-3 text-sm"></div>`;
+}
+function simPick(i){
+  const s=SIM[simIdx],o=s.options[i],fb=$('#simFb');
+  fb.classList.remove('hidden','bg-teal/20','bg-cherry/15');
+  fb.classList.add(o.g?'bg-teal/20':'bg-cherry/15','animate-popin');
+  fb.innerHTML = `<b>${o.g?'🎯 大师':'💥 踩坑'}：</b> ${o.fb}`;
+  if(!o.g){fb.classList.add('shake');setTimeout(()=>fb.classList.remove('shake'),400);}
+  confettiBurst(o.g?25:6);
+}
+renderSim();
+
+/* jokes */
+function randomJoke(id){
+  const arr = JOKES[id]; if(!arr) return;
+  const box = document.getElementById(id);
+  box.classList.remove('hidden'); box.classList.remove('animate-popin'); void box.offsetWidth; box.classList.add('animate-popin');
+  box.innerHTML = '🤡 ' + arr[Math.floor(Math.random()*arr.length)];
+}
+
+/* confetti */
+function confettiBurst(n=30){
+  const colors=['#7b5cff','#2ec5b6','#ff9f43','#ff5d8f','#ffd56b','#5cc8ff'];
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.style.cssText=`position:fixed;left:${50+(Math.random()-0.5)*30}%;top:${20+Math.random()*40}%;width:10px;height:10px;background:${colors[i%6]};z-index:80;border-radius:2px;pointer-events:none;transition:transform 1.2s ease,opacity 1.2s ease;transform:translate(0,0) rotate(0deg);`;
+    document.body.appendChild(d);
+    requestAnimationFrame(()=>{const x=(Math.random()-0.5)*600,y=200+Math.random()*400,r=Math.random()*720;d.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;d.style.opacity=0;});
+    setTimeout(()=>d.remove(),1300);
+  }
+}
+
+/* dark/menu/scroll */
+$('#darkBtn').onclick=()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('gd-dark',document.documentElement.classList.contains('dark')?'1':'0');};
+if(localStorage.getItem('gd-dark')==='1') document.documentElement.classList.add('dark');
+function toggleMenu(open){$('#mobileMenu').classList.toggle('hidden',!open);}
+$('#menuBtn').onclick=()=>toggleMenu(true);
+
+const sections=['overview','anchor','free','norms','own','expect','ikea','test','sim'];
+function highlight(){
+  let cur=sections[0];
+  for(const id of sections){const el=document.getElementById(id);if(el && el.getBoundingClientRect().top-120<=0) cur=id;}
+  $$('.nav-link').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+window.addEventListener('scroll',highlight); highlight();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* easter */
+let eg=0;
+function easterEgg(){
+  eg++;
+  const msgs=[
+    '🥚 冷知识①：Dan Ariely 18 岁因实验事故大面积烧伤，住院 3 年，从那里开始观察"医生为什么撕绷带选最快方式"——这就是他研究痛感与预期的起点。',
+    '🥚 冷知识②：第 1 册英文版书名 Predictably Irrational，他有意把"可预测"放前面：傻没关系，傻得有规律就能用。',
+    '🥚 冷知识③：他在 Duke 上行为经济学课，作业之一是"出去观察别人是怎么犯傻的"。',
+    '🥚 冷知识④：宜家效应那篇论文里的折纸真的丑到 Ariely 自己都笑了。',
+    '🎉 你点了 5 次！你已经被禀赋效应绑定到这个鸡蛋按钮上了。'
+  ];
+  showToast(msgs[Math.min(eg-1,msgs.length-1)]);
+  confettiBurst(15);
+}
+function showToast(html){
+  const t=document.createElement('div');
+  t.className='fixed left-1/2 -translate-x-1/2 bottom-20 bg-night text-cream px-5 py-3 rounded-2xl shadow-pop z-[70] max-w-[90%] text-sm animate-popin';
+  t.innerHTML=html; document.body.appendChild(t);
+  setTimeout(()=>{t.style.transition='all .5s';t.style.opacity=0;t.style.transform='translateX(-50%) translateY(20px)';},3500);
+  setTimeout(()=>t.remove(),4200);
+}
+let buf='';
+document.addEventListener('keydown',e=>{
+  buf=(buf+e.key.toLowerCase()).slice(-4);
+  if(buf==='gdxw'){showToast('🧠 解锁"非理性模式"：所有按钮抖动 5 秒！');document.querySelectorAll('.btn-pop').forEach(b=>b.classList.add('animate-wiggle'));setTimeout(()=>document.querySelectorAll('.btn-pop').forEach(b=>b.classList.remove('animate-wiggle')),5000);}
+});
+</script>
+</body>
+</html>
